@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generator - AI Text Generator by given prompt</title>
+    <link rel="icon" type="image/png" href="/asset/logo.png">
+    <link rel="stylesheet" href="style/generator.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+<div class="bg-pattern"></div>
+
+<div class="hero-bg-visual"></div>
+
+<div class="main-content">
+
+    <header class="navbar">
+        <a href="index.html" class="logo-link">
+            <img src="/asset/logo.png" alt="TextGen AI Logo" class="logo-img">
+            <div class="logo-text">GenZ Text</div>
+        </a>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="generator.html" class="active">Generator</a>
+            <a href="about.html">About Us</a>
+        </nav>
+        <a href="generator.html" class="btn-get-started">Get Started</a>
+    </header>
+
+    <div class="generator-container"> 
+        <div class="generator-workspace">
+            <h1 class="page-title fade-in-element animate-up">AI Content Generator</h1>
+            <p class="page-subhead fade-in-element animate-up" style="--animation-delay: 0.1s;">Input your request, adjust the settings, and let the AI draft your content instantly.</p>
+
+            <div class="generator-layout fade-in-element animate-up" style="--animation-delay: 0.2s;">
+                <div class="input-panel panel-card">
+                    
+                    <div class="category-selector-container">
+                        <h3><i class="fas fa-tags"></i> Select Category</h3>
+                        <div id="categoryButtons" class="category-buttons">
+                            <button class="category-btn active" data-category="general">General</button>
+                            <button class="category-btn" data-category="story">Story</button>
+                            <button class="category-btn" data-category="content-creation">Create Content</button>
+                            <button class="category-btn" data-category="business">Business</button>
+                            <button class="category-btn" data-category="education">Education</button>
+                            <button class="category-btn" data-category="quote">Quote</button>
+                            <button class="category-btn" data-category="poem">Poem</button>
+                        </div>
+                    </div>
+                    <div class="panel-header">
+                        <h2><i class="fas fa-keyboard"></i> Your Request</h2>
+                        <span class="word-count" id="promptWordCount">0 Words</span>
+                    </div>
+                    
+                    <textarea id="prompt" placeholder="E.g., Write a 500-word blog post about the benefits of remote work for productivity, focusing on flexible hours."></textarea>
+                    
+                    <div id="advancedInputPanel" class="advanced-input-panel hidden">
+                        <div class="advanced-group">
+                            <label for="imageUpload" class="advanced-label"><i class="fas fa-image"></i> **Upload Image** (Generate text based on image):</label>
+                            <input type="file" id="imageUpload" accept="image/*" disabled>
+                        </div>
+                        <div class="advanced-group">
+                            <label for="voiceRecord" class="advanced-label"><i class="fas fa-microphone"></i> **Voice Record** (Generate text based on speech):</label>
+                            <button id="startRecordingBtn" class="action-btn" disabled><i class="fas fa-record-vinyl"></i> Start Recording</button>
+                            <span id="recordingStatus" class="recording-status"></span>
+                        </div>
+                    </div>
+                    <div class="settings-panel">
+                        <h3><i class="fas fa-sliders-h"></i> Generation Settings</h3>
+                        <div class="setting-grid">
+                            <div class="setting-group">
+                                <label for="tone">Tone:</label>
+                                <select id="tone">
+                                    <option value="professional">Professional</option>
+                                    <option value="friendly">Friendly</option>
+                                    <option value="creative">Creative</option>
+                                    <option value="persuasive">Persuasive</option>
+                                </select>
+                            </div>
+                            <div class="setting-group">
+                                <label for="length">Max Length (Words):</label>
+                                <input type="number" id="length" value="400" min="50" max="50000">
+                            </div>
+                            <div class="setting-group">
+                                <label for="language">Language:</label>
+                                <select id="language">
+                                    <option value="english">English</option>
+                                    <option value="spanish">Khmer (ខ្មែរ)</option>
+                                    <option value="french">Korea</option>
+                                    <option value="khmer">Japan</option>
+                                    <option value="khmer">Chiness</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="upgrade-actions">
+                        <button class="generate-btn btn-primary" id="generateBtn">
+                            <i class="fas fa-magic"></i> Generate Content
+                        </button>
+                        <button class="btn btn-upgrade" id="upgradeBtn">
+                            <i class="fas fa-rocket"></i> Upgrade
+                        </button>
+                    </div>
+
+                    <div id="loadingIndicator" class="loading-indicator"></div>
+                </div>
+
+                <div class="output-panel panel-card">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-robot"></i> Generated Output</h2>
+                        <div class="output-actions">
+                            <button class="action-btn" id="copyBtn" title="Copy Text"><i class="fas fa-copy"></i></button>
+                            <button class="action-btn" id="downloadBtn" title="Download Text"><i class="fas fa-download"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div id="result-container">
+                        <pre id="result">Your generated text will appear here. The AI will consider your prompt, selected Category, and chosen settings (Tone, Length, Language).</pre>
+                    </div>
+
+                    <div class="output-footer">
+                        <span id="outputWordCount">0 Words</span>
+                        <span id="outputStatus">Ready</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <section class="tips-section">
+            <h2 class="section-subhead fade-in-element animate-up">💡 Pro Tips for Perfect Content</h2>
+            <div class="tips-grid fade-in-element animate-up" style="--animation-delay: 0.3s;">
+                <div class="tip-card">
+                    <div class="icon-wrapper blue-bg"><i class="fas fa-plus-circle"></i></div>
+                    <h3>Be Specific</h3>
+                    <p>Provide details on the audience, key takeaways, and required format (e.g., listicle, summary, essay).</p>
+                </div>
+                <div class="tip-card">
+                    <div class="icon-wrapper purple-bg"><i class="fas fa-feather-alt"></i></div>
+                    <h3>Define the Tone</h3>
+                    <p>Use the tone setting to match your brand voice. Try professional, humorous, or educational.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="icon-wrapper pink-bg"><i class="fas fa-stopwatch"></i></div>
+                    <h3>Control the Length</h3>
+                    <p>Adjust the "Max Length" setting to ensure the output fits your desired word count or article space.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="main-footer">
+            <div class="footer-content fade-in-element animate-up">
+                
+                <div class="footer-col footer-branding">
+                    <div class="footer-logo">GenZ Text</div>
+                    <p>Create amazing content with the power of AI. Fast, easy, and professional.</p>
+                    <div class="social-links">
+                        <a href="#https://x.com/Unchanged21Chil?t=G-LvjawNgm_br-fSmgHOFA&s=09" aria-label="X (Twitter)"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.facebook.com/share/1GEty1ZS1j/" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://t.me/san2shine" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                        <a href="https://www.instagram.com/seam_raksan?igsh=Y2Nqd3p2cTJnOWk0" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3>PRODUCT</h3>
+                    <ul>
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Templates</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">API</a></li>
+                        <li><a href="#">Integrations</a></li>
+                        <li><a href="#">Changelog</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>COMPANY</h3>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press Kit</a></li>
+                        <li><a href="#">Partners</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>RESOURCES</h3>
+                    <ul>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Community</a></li>
+                        <li><a href="#">Tutorials</a></li>
+                        <li><a href="#">Webinars</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>LEGAL</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">GDPR</a></li>
+                        <li><a href="#">Security</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom fade-in-element animate-up" style="--animation-delay: 0.1s;">
+                <p>&copy; 2025 GenZ Text. All rights reserved.</p>
+                <div class="bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                    <span>Powered by Readdy</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <div id="upgradeModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>🚀 Unlock Advanced Features</h2>
+            <p>Scan the QR code below to complete your upgrade and gain access to **Image Upload** and **Voice Recording** features!</p>
+            
+            <div class="qr-code-wrapper">
+                <img src="asset/QRcode.jpg" alt="QR Code for Upgrade Payment" class="qr-code-img">
+                
+                <div class="qr-code-text">Upgrade Payment Gateway</div>
+            </div>
+            
+            <button class="btn-primary" id="openAdvancedBtn">
+                <i class="fas fa-lock-open"></i> Open Advanced Features (Simulated)
+            </button>
+        </div>
+    </div>
+    
+<script src="script/generator.js"></script>
+</body>
+</html>
